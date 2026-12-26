@@ -22,6 +22,7 @@ const CATEGORY_OPTIONS: PotluckCategory[] = [
 export default function RsvpPage() {
   const router = useRouter();
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [status, setStatus] = useState<RsvpStatus>('Going');
   const [guestCount, setGuestCount] = useState(1);
   const [category, setCategory] = useState<PotluckCategory>('Side Dish');
@@ -41,6 +42,11 @@ export default function RsvpPage() {
       return;
     }
 
+    if (!email.trim()) {
+      setError('Please enter your email address.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await fetch('/api/rsvp', {
@@ -48,6 +54,7 @@ export default function RsvpPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          email: email.trim(),
           status,
           guestCount: isAttending ? guestCount : 0,
           category: isAttending ? category : undefined,
@@ -155,6 +162,28 @@ export default function RsvpPage() {
             placeholder="e.g., The Smith Family"
             className="w-full rounded-2xl border border-amber-500/30 bg-[#140e0b] px-4 py-4 text-lg text-amber-50 placeholder:text-amber-200/40 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
           />
+        </div>
+
+        {/* Email */}
+        <div>
+          <label
+            htmlFor="email"
+            className="mb-2 block text-base font-semibold text-amber-100"
+          >
+            Email Address *
+          </label>
+          <input
+            id="email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            className="w-full rounded-2xl border border-amber-500/30 bg-[#140e0b] px-4 py-4 text-lg text-amber-50 placeholder:text-amber-200/40 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
+          />
+          <p className="mt-1.5 text-xs text-amber-200/60">
+            For your confirmation email only — never shown publicly.
+          </p>
         </div>
 
         {/* RSVP Status */}
