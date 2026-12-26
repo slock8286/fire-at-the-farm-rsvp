@@ -115,7 +115,7 @@ export async function POST(request: Request) {
             : '';
 
         await resend.emails.send({
-          from: 'Fire at the Farm <onboarding@resend.dev>',
+          from: 'Fire at the Farm <scott@lockett.us>',
           replyTo: 'scott@lockett.us',
           to: email,
           subject: `RSVP Confirmed: Fire at the Farm (${status})`,
