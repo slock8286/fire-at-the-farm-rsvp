@@ -80,7 +80,7 @@ export default function RsvpPage() {
       <header className="mb-8 rounded-3xl border border-amber-500/25 bg-gradient-to-b from-[#2a1b12] to-[#1d140f] p-6 shadow-2xl sm:p-8">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/15 px-3.5 py-1.5 text-sm font-semibold text-amber-300">
           <Flame className="h-4 w-4 text-amber-400" />
-          25th Annual Tradition
+          A Usually Annual Tradition
         </div>
 
         <h1 className="text-3xl font-extrabold tracking-tight text-amber-50 sm:text-4xl">
@@ -107,8 +107,8 @@ export default function RsvpPage() {
         </div>
 
         <p className="mt-5 rounded-2xl border border-amber-500/20 bg-black/25 px-4 py-3 text-base font-medium text-amber-200">
-          We&apos;ll have hot dogs, buns, condiments. You bring a side dish or
-          dessert.
+          We&apos;ll have hot dogs, buns, condiments, and S&apos;mores! You
+          bring a side dish, dessert, or drinks.
         </p>
 
         <div className="mt-4">

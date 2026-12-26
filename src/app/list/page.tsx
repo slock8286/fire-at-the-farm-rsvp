@@ -154,7 +154,7 @@ function ListContent() {
             className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-3 text-base font-bold text-[#17110d] shadow-md transition hover:from-amber-400 hover:to-orange-500"
           >
             <Plus className="h-5 w-5" />
-            Add Guest / Dish
+            Change My Info
           </Link>
         </div>
 
